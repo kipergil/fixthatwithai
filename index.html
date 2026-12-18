@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix that with AI</title>
+<meta name="claude:search" content="Landing page for Fix that with AI, a one-person service that helps small businesses and self-employed people automate repetitive tasks with AI. Visitors fill in a short contact form describing a task and the hours it takes each week, then send it by WhatsApp or email. It also lists example tasks, the steps of working together, and common questions.">
+<meta name="description" content="Tell me the repetitive task that eats your week. I'm a software developer with 20 years of experience, and I'll tell you honestly whether AI and automation can take it off your hands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a quiet, left-aligned page in ink on cool paper; a plain contact form sits beside the headline; yellow is kept for the highlight in the name. */
+:root {
+  --bg: #eceee9;
+  --surface: #f8f9f6;
+  --ink: #131a22;
+  --muted: #55606b;
+  --line: #c6ccc6;
+  --pen: #1d3fc4;
+  --ticket: #ffe27a;
+  --ticket-ink: #1c1a10;
+  --field: #98a19c;
+  --input: #ffffff;
+  --on-pen: #ffffff;
+  --font-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gutter: clamp(20px, 5vw, 48px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151c;
+    --surface: #171e27;
+    --ink: #e9ecef;
+    --muted: #9ca7b3;
+    --line: #2c3642;
+    --pen: #93aaff;
+    --ticket: #eccf66;
+    --field: #4d5967;
+    --input: #0d1218;
+    --on-pen: #0d1218;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151c;
+  --surface: #171e27;
+  --ink: #e9ecef;
+  --muted: #9ca7b3;
+  --line: #2c3642;
+  --pen: #93aaff;
+  --ticket: #eccf66;
+  --field: #4d5967;
+  --input: #0d1218;
+  --on-pen: #0d1218;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--pen); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 var(--gutter); }
+
+/* Small condensed caps, used for labels that name a section or a field */
+.label {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Header */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.mark {
+  background: var(--ticket);
+  color: var(--ticket-ink);
+  padding: 0.04em 0.28em;
+  margin: 0 0.04em;
+  box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.top a.contact-link {
+  font-weight: 600; font-size: 0.9375rem;
+  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
+  text-decoration-color: var(--pen);
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  padding: clamp(40px, 7vw, 88px) 0 clamp(48px, 7vw, 96px);
+}
+.hero-copy { display: flex; flex-direction: column; gap: 24px; }
+h1 {
+  font-stretch: 112%;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.lede { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; max-width: 34em; }
+.hero-copy .sub { color: var(--muted); max-width: 36em; }
+.direct { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); }
+.direct .label { color: var(--muted); }
+.direct-rows { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.direct a {
+  font-family: var(--font-mono); font-size: 0.9375rem;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px;
+  overflow-wrap: anywhere;
+}
+.direct a:hover { text-decoration-color: var(--pen); }
+.direct span.k { color: var(--muted); font-family: var(--font-body); font-size: 0.9375rem; margin-right: 8px; }
+
+/* The contact form */
+.ticket {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(19, 26, 34, 0.05), 0 18px 40px -24px rgba(19, 26, 34, 0.35);
+  min-width: 0;
+}
+.ticket-in { padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 20px; }
+.ticket-head { display: flex; flex-direction: column; gap: 6px; }
+.ticket-head h2 { font-stretch: 108%; font-weight: 800; font-size: 1.5rem; line-height: 1.15; letter-spacing: -0.015em; }
+.ticket-head p { color: var(--muted); font-size: 0.9375rem; }
+.field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.field label { font-weight: 600; font-size: 0.9375rem; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.field label small { font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
+.ticket input[type="text"], .ticket textarea {
+  width: 100%;
+  background: var(--input);
+  border: 1px solid var(--field);
+  border-radius: 6px;
+  padding: 11px 13px;
+  font: 400 1rem/1.45 var(--font-body);
+  color: var(--ink);
+}
+.ticket textarea { resize: none; overflow: hidden; min-height: 6em; }
+.ticket ::placeholder { color: var(--muted); opacity: 0.8; }
+.ticket input[type="text"]:focus-visible, .ticket textarea:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; border-color: var(--pen); }
+.hours-row { display: flex; align-items: center; gap: 16px; }
+.hours-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--pen); height: 28px; }
+.hours-row output { font-weight: 600; font-size: 0.9375rem; min-width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.hint { font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
+.hint strong { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: 1 1 160px;
+  padding: 13px 16px;
+  font: 700 0.9375rem var(--font-body);
+  text-decoration: none; text-align: center;
+  border: 1px solid var(--pen); border-radius: 6px;
+  background: var(--pen); color: var(--on-pen);
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--field); }
+.btn.ghost:hover { filter: none; border-color: var(--ink); }
+.btn.text { flex: 1 1 100%; border-color: transparent; background: transparent; color: var(--muted); padding: 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.btn.text:hover { filter: none; color: var(--ink); }
+.ticket-note { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+.ticket-note [aria-live] { font-weight: 600; color: var(--ink); }
+
+/* Sections */
+section { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); }
+.sec-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 64px); }
+.sec-head { display: flex; flex-direction: column; gap: 14px; }
+.sec-head .label { color: var(--pen); }
+.sec-head h2 { font-stretch: 108%; font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+.sec-head p { color: var(--muted); max-width: 30em; }
+
+/* Example tasks, ruled like a ledger */
+.ledger { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 40px; }
+.ledger li {
+  break-inside: avoid;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex; gap: 14px; align-items: baseline;
+}
+.ledger-group { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+.ledger-sub { display: flex; flex-direction: column; gap: 4px; }
+.ledger-sub h3 { font-weight: 700; font-size: 1.1875rem; line-height: 1.25; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.ledger li::before { content: ""; flex: none; width: 11px; height: 11px; border: 1.5px solid var(--ink); transform: translateY(1px); }
+
+/* Steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; counter-reset: step; }
+.steps li { counter-increment: step; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink); }
+.steps li::before { content: "0" counter(step); font: 500 0.875rem var(--font-mono); color: var(--pen); }
+.steps h3, .promises h3, .faq h3 { font-weight: 700; font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.005em; }
+.steps p, .promises p, .faq p { color: var(--muted); }
+
+/* Promises */
+.promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.promises > div { background: var(--surface); padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 8px; }
+
+/* About */
+.about p { font-size: clamp(1.1875rem, 2vw, 1.5rem); line-height: 1.45; max-width: 30em; }
+.about p + p { margin-top: 0.9em; }
+.about .quiet { font-size: 1.0625rem; color: var(--muted); }
+
+/* FAQ */
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.faq > div { display: flex; flex-direction: column; gap: 8px; }
+
+/* Closing */
+.closing { padding-bottom: clamp(56px, 8vw, 104px); }
+.closing h2 { font-stretch: 112%; font-weight: 800; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1; letter-spacing: -0.03em; max-width: 14em; }
+.closing-rows { margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+.closing-rows > div { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 2px solid var(--ink); min-width: 0; }
+.closing-rows .label { color: var(--muted); }
+.closing-rows a {
+  font-family: var(--font-display); font-stretch: 100%; font-weight: 700;
+  font-size: clamp(1.1875rem, 2.6vw, 1.875rem);
+  text-decoration: underline; text-decoration-color: var(--pen); text-decoration-thickness: 2px; text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+}
+footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--muted); font-size: 0.875rem; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; }
+
+@media (max-width: 900px) {
+  .hero, .sec-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .ledger { columns: 1; }
+  .steps, .promises, .faq, .closing-rows { grid-template-columns: minmax(0, 1fr); }
+  .top a.contact-link { font-size: 0.875rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Fix that with AI">Fix <span class="mark">that</span> with AI</a>
+    <a class="contact-link" href="#ticket">Tell me your task</a>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Which task eats your week?</h1>
+        <p class="lede">I help small businesses and self-employed people hand repetitive, slow and frustrating work to AI and automation, so it saves time and money instead of costing both.</p>
+        <p class="sub">I'm just starting out and haven't picked an industry yet. I would rather hear real problems first. Fill in the form, send it over, and I'll tell you honestly whether it can be fixed.</p>
+        <div class="direct">
+          <span class="label">Or get in touch directly</span>
+          <div class="direct-rows">
+            <span><span class="k">Email</span><a href="mailto:fixthatwithai@gmail.com">fixthatwithai@gmail.com</a></span>
+            <span><span class="k">WhatsApp</span><a href="https://wa.me/447776515869" target="_blank" rel="noopener">+44 7776 515869</a></span>
+          </div>
+        </div>
+      </div>
+
+      <form class="ticket" id="ticket" aria-labelledby="ticket-title">
+        <div class="ticket-in">
+          <div class="ticket-head">
+            <h2 id="ticket-title">Tell me about your task</h2>
+            <p>Three short questions. It takes about a minute.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-biz">What kind of business do you run?</label>
+            <input type="text" id="f-biz" name="business" autocomplete="off" placeholder="e.g. a two-van plumbing firm">
+          </div>
+
+          <div class="field">
+            <label for="f-task">Which task would you like to automate?</label>
+            <textarea id="f-task" name="task" rows="3" placeholder="e.g. typing up quotes from my site notes every evening"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f-hours">How much time does it take each week?</label>
+            <div class="hours-row">
+              <input type="range" id="f-hours" name="hours" min="0.5" max="20" step="0.5" value="3">
+              <output id="o-hours" for="f-hours">3 hrs/week</output>
+            </div>
+            <p class="hint">That adds up to <strong id="o-year">138 hours a year, about 18 working days</strong>, counted over 46 working weeks and a 7.5 hour day.</p>
+          </div>
+
+          <div class="field">
+            <label for="f-name">Your name <small>optional</small></label>
+            <input type="text" id="f-name" name="name" autocomplete="name" placeholder="so I know who to reply to">
+          </div>
+
+          <div class="actions">
+            <a class="btn" id="send-wa" href="https://wa.me/447776515869" target="_blank" rel="noopener">Send by WhatsApp</a>
+            <a class="btn ghost" id="send-mail" href="mailto:fixthatwithai@gmail.com">Send by email</a>
+            <button class="btn text" id="copy" type="button">Or copy the message</button>
+          </div>
+          <p class="ticket-note">The buttons open WhatsApp or your email app with your message already written. Nothing is sent until you press send there. <span id="copy-status" aria-live="polite"></span></p>
+        </div>
+      </form>
+    </div>
+
+    <section>
+      <div class="sec-grid">
+        <div class="sec-head">
+          <span class="label">The kind of thing I mean</span>
+          <h2>Small jobs that quietly take hours</h2>
+          <p>These are examples, not a menu. Yours is probably something I haven't thought of, which is exactly why I'm asking.</p>
+        </div>
+        <div class="ledger-group">
+          <ul class="ledger">
+          <li>Answering the same customer enquiry for the fortieth time</li>
+          <li>Chasing unpaid invoices</li>
+          <li>Copying bookings from emails into a calendar or spreadsheet</li>
+          <li>Writing quotes and estimates from scratch</li>
+          <li>Keying receipts and supplier invoices into the books</li>
+          <li>Building next week's rota</li>
+          <li>Following up leads who went quiet</li>
+          <li>Pulling one weekly report out of three different systems</li>
+          <li>Replying to messages that arrive after closing time</li>
+          <li>Updating stock or price lists by hand</li>
+          </ul>
+          <div class="ledger-sub">
+            <h3>Things I can build for you</h3>
+            <ul class="ledger">
+              <li>A small website for your business</li>
+              <li>A simple web application shaped around how you work</li>
+              <li>Improvements to the website you already have</li>
+              <li>A better admin panel for managing your content</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-grid">
+        <div class="sec-head">
+          <span class="label">How it works</span>
+          <h2>From a complaint to a working fix</h2>
+          <p>Four steps, and you can stop after any of them.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>You tell me the task</h3>
+            <p>A few lines by email or WhatsApp is enough. No brief needed, just the short form above.</p>
+          </li>
+          <li>
+            <h3>We talk it through</h3>
+            <p>A short call about how you do it today, which tools you already use and where it goes wrong.</p>
+          </li>
+          <li>
+            <h3>I give you a straight answer</h3>
+            <p>Whether it suits automation, roughly what it would take, and whether something simpler would do the job.</p>
+          </li>
+          <li>
+            <h3>We try it small</h3>
+            <p>A working version on your real task, in your real week. You judge it by the time it gives back.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-grid">
+        <div class="sec-head">
+          <span class="label">What to expect</span>
+          <h2>How I work</h2>
+          <p>AI is useful for a lot of things and oversold for a lot more. These are the rules I hold myself to.</p>
+        </div>
+        <div class="promises">
+          <div>
+            <h3>Plain English</h3>
+            <p>You describe the problem the way you'd tell a friend. I explain the fix the same way.</p>
+          </div>
+          <div>
+            <h3>An honest no</h3>
+            <p>Some tasks aren't worth automating, and some need an inbox rule or a spreadsheet formula, not AI. I'll say so.</p>
+          </div>
+          <div>
+            <h3>Your data stays yours</h3>
+            <p>I only look at what you choose to share, and I ask before anything goes near an AI service.</p>
+          </div>
+          <div>
+            <h3>You stay in charge</h3>
+            <p>Anything that reaches your customers gets checked by a person until you trust it to run alone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-grid">
+        <div class="sec-head">
+          <span class="label">Who is asking</span>
+          <h2>One developer, 20 years in</h2>
+        </div>
+        <div class="about">
+          <p>I've been building software for around 20 years, and my work now is focused on AI.</p>
+          <p>Most of what AI can do well never reaches the businesses that would feel it most: the ones with no IT department and no spare afternoon. I'm starting a small business to change that, and I'm starting it by listening.</p>
+          <p class="quiet">What people tell me here decides what I build first. If you get in touch now, you're helping shape it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-grid">
+        <div class="sec-head">
+          <span class="label">Questions</span>
+          <h2>Before you write</h2>
+        </div>
+        <div class="faq">
+          <div>
+            <h3>Do I need to be technical?</h3>
+            <p>No. If you can describe what annoys you, that's all I need.</p>
+          </div>
+          <div>
+            <h3>I work alone. Am I too small?</h3>
+            <p>No. Self-employed people often lose the most time to admin, because there is nobody to hand it to.</p>
+          </div>
+          <div>
+            <h3>What does it cost?</h3>
+            <p>Telling me your problem costs nothing. If we decide to try a solution together, we agree the scope and any cost before I start.</p>
+          </div>
+          <div>
+            <h3>Will this turn into a sales pitch?</h3>
+            <p>No. Right now I'm learning which problems matter. If yours isn't one I can help with, I'll tell you and thank you for your time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h2>One task. A few lines. That's the whole ask.</h2>
+      <div class="closing-rows">
+        <div>
+          <span class="label">Email</span>
+          <a href="mailto:fixthatwithai@gmail.com">fixthatwithai@gmail.com</a>
+        </div>
+        <div>
+          <span class="label">WhatsApp</span>
+          <a href="https://wa.me/447776515869" target="_blank" rel="noopener">+44 7776 515869</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Fix that with AI</span>
+    <a href="#ticket">Back to the form</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var PHONE = "447776515869";
+  var EMAIL = "fixthatwithai@gmail.com";
+  var WEEKS = 46, DAY = 7.5;
+  var $ = function (id) { return document.getElementById(id); };
+  var biz = $("f-biz"), task = $("f-task"), hours = $("f-hours"), name = $("f-name");
+
+  function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
+
+  function message() {
+    var h = parseFloat(hours.value) || 0;
+    var b = biz.value.trim(), t = task.value.trim(), n = name.value.trim();
+    var lines = ["Hi, I saw Fix that with AI."];
+    if (b) lines.push("My business: " + b);
+    lines.push(t ? "The task I'd love to automate: " + t : "I have a task I'd love to automate.");
+    lines.push("It takes about " + fmt(h) + (h === 1 ? " hour" : " hours") + " a week.");
+    if (n) lines.push("", n);
+    return lines.join("\n");
+  }
+
+  // Grow the task box with the text, always keeping two blank lines below the last line.
+  function growTask() {
+    task.style.height = "auto";
+    var lh = parseFloat(getComputedStyle(task).lineHeight) || 22;
+    task.style.height = (task.scrollHeight + lh * 2 + 2) + "px";
+  }
+
+  function update() {
+    growTask();
+    var h = parseFloat(hours.value) || 0;
+    var yearly = h * WEEKS, days = yearly / DAY;
+    $("o-hours").textContent = fmt(h) + (h === 1 ? " hr/week" : " hrs/week");
+    $("o-year").textContent = Math.round(yearly) + " hours a year, about " +
+      (days < 1.5 ? "1 working day" : Math.round(days) + " working days");
+    var text = encodeURIComponent(message());
+    $("send-wa").href = "https://wa.me/" + PHONE + "?text=" + text;
+    $("send-mail").href = "mailto:" + EMAIL + "?subject=" +
+      encodeURIComponent("A task I'd like to automate") + "&body=" + text;
+  }
+
+  task.addEventListener("input", growTask);
+  window.addEventListener("load", growTask);
+  $("ticket").addEventListener("input", update);
+  $("ticket").addEventListener("change", update);
+  $("ticket").addEventListener("submit", function (e) { e.preventDefault(); });
+
+  $("copy").addEventListener("click", function () {
+    var status = $("copy-status");
+    var done = function () { status.textContent = "Copied. Paste it into any message to " + EMAIL + "."; };
+    var fail = function () { status.textContent = "Copying is blocked here. Write to " + EMAIL + " instead."; };
+    try { navigator.clipboard.writeText(message()).then(done, fail); } catch (err) { fail(); }
+  });
+
+  update();
+  growTask();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
