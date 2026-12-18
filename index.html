@@ -215,6 +215,10 @@ section { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); 
 .ledger-group { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 .ledger-sub { display: flex; flex-direction: column; gap: 4px; }
 .ledger-sub h3 { font-weight: 700; font-size: 1.1875rem; line-height: 1.25; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.ledger-build li { align-items: flex-start; }
+.ledger-build li > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ledger-build strong { font-weight: 600; line-height: 1.35; }
+.ledger-build span { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
 .ledger li::before { content: ""; flex: none; width: 11px; height: 11px; border: 1.5px solid var(--ink); transform: translateY(1px); }
 
 /* Steps */
@@ -347,11 +351,17 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
           </ul>
           <div class="ledger-sub">
             <h3>Things I can build for you</h3>
-            <ul class="ledger">
-              <li>A small website for your business</li>
-              <li>A simple web application shaped around how you work</li>
-              <li>Improvements to the website you already have</li>
-              <li>A better admin panel for managing your content</li>
+            <ul class="ledger ledger-build">
+              <li><div><strong>A small website that brings in enquiries</strong><span>Clear pages, a contact form and a setup customers can find on Google.</span></div></li>
+              <li><div><strong>A simple web app built around how you work</strong><span>Bookings, quotes or stock in one place, instead of five spreadsheets.</span></div></li>
+              <li><div><strong>Upgrades to the website you already have</strong><span>Faster pages, new sections and features, without starting from scratch.</span></div></li>
+              <li><div><strong>An admin panel you can actually use</strong><span>Change pages, prices and photos yourself, without calling a developer.</span></div></li>
+              <li><div><strong>AI agents that handle routine work</strong><span>They answer first enquiries, sort your inbox and draft replies for you to approve.</span></div></li>
+              <li><div><strong>Scheduled tasks that run on their own</strong><span>Reports, reminders, invoice chasing and data updates, on a timetable you set.</span></div></li>
+              <li><div><strong>Automations that connect your tools</strong><span>A form is filled in and the lead lands in your CRM, calendar and inbox at once.</span></div></li>
+              <li><div><strong>AI skills trained on your business</strong><span>Your tone, prices and checklists, packaged so the AI follows them every time.</span></div></li>
+              <li><div><strong>Custom dashboards for the numbers that matter</strong><span>Sales, jobs and cash on one screen, updated automatically.</span></div></li>
+              <li><div><strong>Custom, targeted replacements for costly SaaS</strong><span>Cut what you pay for software by swapping expensive subscriptions for tools built around what you actually use.</span></div></li>
             </ul>
           </div>
         </div>
