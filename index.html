@@ -124,11 +124,22 @@ p { margin: 0; }
   padding: clamp(40px, 7vw, 88px) 0 clamp(48px, 7vw, 96px);
 }
 .hero-copy { display: flex; flex-direction: column; gap: 24px; }
+.stats { display: flex; flex-direction: column; gap: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.stats .label { color: var(--muted); }
+.stat { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+.stat-num { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: 2.75rem; line-height: 1; letter-spacing: -0.02em; color: var(--pen); font-variant-numeric: tabular-nums; }
+.stat-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.stat-body p { font-size: 0.9375rem; line-height: 1.45; }
+.stat-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.stat-bar span { display: block; height: 100%; background: var(--pen); }
+.stat-body a { font-size: 0.8125rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
 h1 {
   font-stretch: 112%;
   font-weight: 800;
-  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
-  line-height: 0.98;
+  font-size: clamp(2.5rem, 8.5vw, 7.5rem);
+  grid-column: 1 / -1;
+  line-height: 0.95;
+  text-wrap: wrap;
   letter-spacing: -0.03em;
 }
 .lede { font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.5; max-width: 34em; }
@@ -160,7 +171,7 @@ h1 {
 .field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .field label { font-weight: 600; font-size: 0.9375rem; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .field label small { font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
-.ticket input[type="text"], .ticket textarea {
+.ticket input[type="text"], .ticket input[type="tel"], .ticket input[type="url"], .ticket textarea {
   width: 100%;
   background: var(--input);
   border: 1px solid var(--field);
@@ -171,7 +182,7 @@ h1 {
 }
 .ticket textarea { resize: none; overflow: hidden; min-height: 6em; }
 .ticket ::placeholder { color: var(--muted); opacity: 0.8; }
-.ticket input[type="text"]:focus-visible, .ticket textarea:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; border-color: var(--pen); }
+.ticket input[type="text"]:focus-visible, .ticket input[type="tel"]:focus-visible, .ticket input[type="url"]:focus-visible, .ticket textarea:focus-visible { outline: 2px solid var(--pen); outline-offset: 1px; border-color: var(--pen); }
 .hours-row { display: flex; align-items: center; gap: 16px; }
 .hours-row input[type="range"] { flex: 1; min-width: 0; accent-color: var(--pen); height: 28px; }
 .hours-row output { font-weight: 600; font-size: 0.9375rem; min-width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; }
@@ -193,6 +204,10 @@ h1 {
 .btn.ghost:hover { filter: none; border-color: var(--ink); }
 .btn.text { flex: 1 1 100%; border-color: transparent; background: transparent; color: var(--muted); padding: 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .btn.text:hover { filter: none; color: var(--ink); }
+.field label.switch { display: flex; justify-content: flex-start; align-items: center; gap: 10px; font-weight: 600; font-size: 0.9375rem; cursor: pointer; }
+.field label.switch input { width: 18px; height: 18px; margin: 0; accent-color: var(--pen); cursor: pointer; }
+.share-extra { display: flex; flex-direction: column; gap: 20px; }
+.share-extra[hidden] { display: none; }
 .ticket-note { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
 .ticket-note [aria-live] { font-weight: 600; color: var(--ink); }
 
@@ -215,13 +230,22 @@ section { padding: clamp(48px, 7vw, 88px) 0; border-top: 1px solid var(--line); 
 .ledger-group { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 .ledger-sub { display: flex; flex-direction: column; gap: 4px; }
 .ledger-sub h3 { font-weight: 700; font-size: 1.1875rem; line-height: 1.25; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-.ledger-build li { align-items: flex-start; }
+.ledger-build li { align-items: flex-start; scroll-margin-top: 120px; }
 .ledger-build li > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .ledger-build strong { font-weight: 600; line-height: 1.35; }
+.sample-link { display: inline-block; margin-top: 2px; font-size: 0.875rem; font-weight: 600; color: var(--pen); text-decoration: underline; text-underline-offset: 3px; width: max-content; }
 .ledger-build span { color: var(--muted); font-size: 0.9375rem; line-height: 1.45; }
 .ledger li::before { content: ""; flex: none; width: 11px; height: 11px; border: 1.5px solid var(--ink); transform: translateY(1px); }
 
 /* Steps */
+.case-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.case { background: var(--surface); padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.case-tag { font-family: var(--font-display); font-stretch: 75%; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pen); }
+.case h3 { font-weight: 700; font-size: 1.125rem; line-height: 1.25; }
+.case p { color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+.case p strong { color: var(--ink); font-weight: 600; }
+.case-eg { border-left: 2px solid var(--pen); padding-left: 12px; }
+.case-keep { font-size: 0.875rem; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; counter-reset: step; }
 .steps li { counter-increment: step; display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 2px solid var(--ink); }
 .steps li::before { content: "0" counter(step); font: 500 0.875rem var(--font-mono); color: var(--pen); }
@@ -259,6 +283,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
   .hero, .sec-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
+  .case-grid { grid-template-columns: minmax(0, 1fr); }
   .ledger { columns: 1; }
   .steps, .promises, .faq, .closing-rows { grid-template-columns: minmax(0, 1fr); }
   .top a.contact-link { font-size: 0.875rem; }
@@ -275,8 +300,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
 
   <main id="top">
     <div class="hero">
+      <h1>Which task eats your week?</h1>
       <div class="hero-copy">
-        <h1>Which task eats your week?</h1>
         <p class="lede">I help small businesses and self-employed people hand repetitive, slow and frustrating work to AI and automation, so it saves time and money instead of costing both.</p>
         <p class="sub">I'm just starting out and haven't picked an industry yet. I would rather hear real problems first. Fill in the form, send it over, and I'll tell you honestly whether it can be fixed.</p>
         <div class="direct">
@@ -286,6 +311,25 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
             <span><span class="k">WhatsApp</span><a href="https://wa.me/447776515869" target="_blank" rel="noopener">+44 7776 515869</a></span>
           </div>
         </div>
+        <aside class="stats" aria-label="AI adoption among UK businesses">
+          <p class="label">Where UK businesses are with AI</p>
+          <div class="stat">
+            <div class="stat-num">47%</div>
+            <div class="stat-body">
+              <div class="stat-bar" aria-hidden="true"><span style="width:47%"></span></div>
+              <p>of UK small business owners now use AI tools, up from 22% a year earlier.</p>
+              <a href="https://www.simplybusiness.co.uk/knowledge/business-news/small-business-ai-usage-doubles/" target="_blank" rel="noopener">Source: Simply Business, SME Insights 2026</a>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">32%</div>
+            <div class="stat-body">
+              <div class="stat-bar" aria-hidden="true"><span style="width:32%"></span></div>
+              <p>of all UK businesses use at least one AI technology, up from 16% in 2025.</p>
+              <a href="https://www.gov.uk/government/publications/ai-adoption-survey-2026" target="_blank" rel="noopener">Source: UK government, AI Adoption Survey 2026</a>
+            </div>
+          </div>
+        </aside>
       </div>
 
       <form class="ticket" id="ticket" aria-labelledby="ticket-title">
@@ -317,6 +361,22 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
           <div class="field">
             <label for="f-name">Your name <small>optional</small></label>
             <input type="text" id="f-name" name="name" autocomplete="name" placeholder="so I know who to reply to">
+          </div>
+
+          <div class="field">
+            <label class="switch" for="f-share"><input type="checkbox" id="f-share"> Share my phone and website too</label>
+          </div>
+
+          <div class="share-extra" id="share-extra" hidden>
+            <div class="field">
+              <label for="f-phone">Phone <small>optional</small></label>
+              <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="so I can call you back">
+            </div>
+
+            <div class="field">
+              <label for="f-web">Website <small>optional</small></label>
+              <input type="url" id="f-web" name="website" autocomplete="url" placeholder="https://yourbusiness.co.uk">
+            </div>
           </div>
 
           <div class="actions">
@@ -352,18 +412,78 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
           <div class="ledger-sub">
             <h3>Things I can build for you</h3>
             <ul class="ledger ledger-build">
-              <li><div><strong>A small website that brings in enquiries</strong><span>Clear pages, a contact form and a setup customers can find on Google.</span></div></li>
-              <li><div><strong>A simple web app built around how you work</strong><span>Bookings, quotes or stock in one place, instead of five spreadsheets.</span></div></li>
-              <li><div><strong>Upgrades to the website you already have</strong><span>Faster pages, new sections and features, without starting from scratch.</span></div></li>
-              <li><div><strong>An admin panel you can actually use</strong><span>Change pages, prices and photos yourself, without calling a developer.</span></div></li>
-              <li><div><strong>AI agents that handle routine work</strong><span>They answer first enquiries, sort your inbox and draft replies for you to approve.</span></div></li>
-              <li><div><strong>Scheduled tasks that run on their own</strong><span>Reports, reminders, invoice chasing and data updates, on a timetable you set.</span></div></li>
-              <li><div><strong>Automations that connect your tools</strong><span>A form is filled in and the lead lands in your CRM, calendar and inbox at once.</span></div></li>
-              <li><div><strong>AI skills trained on your business</strong><span>Your tone, prices and checklists, packaged so the AI follows them every time.</span></div></li>
-              <li><div><strong>Custom dashboards for the numbers that matter</strong><span>Sales, jobs and cash on one screen, updated automatically.</span></div></li>
-              <li><div><strong>Custom, targeted replacements for costly SaaS</strong><span>Cut what you pay for software by swapping expensive subscriptions for tools built around what you actually use.</span></div></li>
+              <li id="svc-small-website"><div><strong>A small website that brings in enquiries</strong><span>Clear pages, a contact form and a setup customers can find on Google.</span><a class="sample-link" href="samples/small-website.html">(sample)</a></div></li>
+              <li id="svc-web-app"><div><strong>A simple web app built around how you work</strong><span>Bookings, quotes or stock in one place, instead of five spreadsheets.</span><a class="sample-link" href="samples/web-app.html">(sample)</a></div></li>
+              <li id="svc-website-upgrades"><div><strong>Upgrades to the website you already have</strong><span>Faster pages, new sections and features, without starting from scratch.</span><a class="sample-link" href="samples/website-upgrades.html">(sample)</a></div></li>
+              <li id="svc-admin-panel"><div><strong>An admin panel you can actually use</strong><span>Change pages, prices and photos yourself, without calling a developer.</span><a class="sample-link" href="samples/admin-panel.html">(sample)</a></div></li>
+              <li id="svc-ai-agents"><div><strong>AI agents that handle routine work</strong><span>They answer first enquiries, sort your inbox and draft replies for you to approve.</span><a class="sample-link" href="samples/ai-agents.html">(sample)</a></div></li>
+              <li id="svc-scheduled-tasks"><div><strong>Scheduled tasks that run on their own</strong><span>Reports, reminders, invoice chasing and data updates, on a timetable you set.</span><a class="sample-link" href="samples/scheduled-tasks.html">(sample)</a></div></li>
+              <li id="svc-automations"><div><strong>Automations that connect your tools</strong><span>A form is filled in and the lead lands in your CRM, calendar and inbox at once.</span><a class="sample-link" href="samples/automations.html">(sample)</a></div></li>
+              <li id="svc-ai-skills"><div><strong>AI skills trained on your business</strong><span>Your tone, prices and checklists, packaged so the AI follows them every time.</span><a class="sample-link" href="samples/ai-skills.html">(sample)</a></div></li>
+              <li id="svc-custom-dashboards"><div><strong>Custom dashboards for the numbers that matter</strong><span>Sales, jobs and cash on one screen, updated automatically.</span><a class="sample-link" href="samples/custom-dashboards.html">(sample)</a></div></li>
+              <li id="svc-saas-replacement"><div><strong>Custom, targeted replacements for costly SaaS</strong><span>Cut what you pay for software by swapping expensive subscriptions for tools built around what you actually use.</span><a class="sample-link" href="samples/saas-replacement.html">(sample)</a></div></li>
             </ul>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="sec-grid">
+        <div class="sec-head">
+          <span class="label">Cases</span>
+          <h2>Common problems, and how AI can help</h2>
+          <p>Six situations I see again and again in small businesses. The examples are illustrative, not client results.</p>
+        </div>
+        <div class="case-grid">
+          <article class="case">
+            <span class="case-tag">01 · Trades</span>
+            <h3>Missed calls and quote requests at night</h3>
+            <p><strong>Problem.</strong> Customers message at 9 pm, and by the time you reply they've booked someone else.</p>
+            <p><strong>AI approach.</strong> An assistant answers the web form and WhatsApp straight away, collects the job details and photos, offers two free slots, and puts the booking in your calendar.</p>
+            <p class="case-eg"><strong>Example:</strong> a 21:04 enquiry gets a reply at 21:05 with two slots for tomorrow.</p>
+            <p class="case-keep">You approve each booking before it's confirmed.</p>
+          </article>
+          <article class="case">
+            <span class="case-tag">02 · Café or restaurant</span>
+            <h3>Stock ordering by guesswork</h3>
+            <p><strong>Problem.</strong> Someone counts shelves on a Friday and guesses how much milk and bread the weekend needs.</p>
+            <p><strong>AI approach.</strong> Last year's sales, the weather and the day of the week feed a forecast. A draft order goes to the supplier, ready to approve.</p>
+            <p class="case-eg"><strong>Example:</strong> the Friday count takes 3 minutes instead of 40, and the draft order is already filled in.</p>
+            <p class="case-keep">You check the order and set the rules for waste.</p>
+          </article>
+          <article class="case">
+            <span class="case-tag">03 · Online shop</span>
+            <h3>The same "where is my order?" message, every day</h3>
+            <p><strong>Problem.</strong> Most support messages are order status, delivery dates or return steps, and they come in at the same times.</p>
+            <p><strong>AI approach.</strong> The assistant reads the order status from your shop and drafts a reply that's accurate for that order. Refunds and complaints go to you.</p>
+            <p class="case-eg"><strong>Example:</strong> a tracking question gets the real delivery date in one draft, with no copy-paste from the shipping site.</p>
+            <p class="case-keep">Refunds, exceptions and angry customers stay with a person.</p>
+          </article>
+          <article class="case">
+            <span class="case-tag">04 · Sole trader</span>
+            <h3>Receipts in a shoebox at tax time</h3>
+            <p><strong>Problem.</strong> Receipts pile up until the deadline, and then a weekend goes on sorting them.</p>
+            <p><strong>AI approach.</strong> Take a photo of each receipt. The tool reads the amount, date and supplier, puts it in the right category, and matches it against the bank export. Gaps are flagged.</p>
+            <p class="case-eg"><strong>Example:</strong> 60 receipts from the quarter are sorted in one session, and 4 unmatched items are listed for you to check.</p>
+            <p class="case-keep">Your accountant or you make the final call on every category.</p>
+          </article>
+          <article class="case">
+            <span class="case-tag">05 · Lettings or property</span>
+            <h3>Maintenance requests that all sound urgent</h3>
+            <p><strong>Problem.</strong> Tenants send messages with no detail, and the same few contractors get called for everything.</p>
+            <p><strong>AI approach.</strong> The assistant asks the right questions, tags each request by urgency and category, and suggests the usual contractor for that job.</p>
+            <p class="case-eg"><strong>Example:</strong> "water everywhere" is marked urgent and sent to the plumber at once, while "wobbly shelf" waits for Monday.</p>
+            <p class="case-keep">You decide who is called, and emergencies are passed to a person.</p>
+          </article>
+          <article class="case">
+            <span class="case-tag">06 · Salon or clinic</span>
+            <h3>No-shows and empty chairs</h3>
+            <p><strong>Problem.</strong> Missed appointments leave gaps that are hard to fill at short notice.</p>
+            <p><strong>AI approach.</strong> Reminders go out at the right times. If someone cancels, the tool offers that slot to people on a waiting list.</p>
+            <p class="case-eg"><strong>Example:</strong> a cancelled 2 pm slot is offered to three people on the list and filled within the hour.</p>
+            <p class="case-keep">Clients can always speak to a person, and you set the messages.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -493,6 +613,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
   var WEEKS = 46, DAY = 7.5;
   var $ = function (id) { return document.getElementById(id); };
   var biz = $("f-biz"), task = $("f-task"), hours = $("f-hours"), name = $("f-name");
+  var share = $("f-share"), extra = $("share-extra"), phone = $("f-phone"), web = $("f-web");
 
   function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
 
@@ -501,6 +622,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
     var b = biz.value.trim(), t = task.value.trim(), n = name.value.trim();
     var lines = ["Hi, I saw Fix that with AI."];
     if (b) lines.push("My business: " + b);
+    if (share.checked && phone.value.trim()) lines.push("Phone: " + phone.value.trim());
+    if (share.checked && web.value.trim()) lines.push("Website: " + web.value.trim());
     lines.push(t ? "The task I'd love to automate: " + t : "I have a task I'd love to automate.");
     lines.push("It takes about " + fmt(h) + (h === 1 ? " hour" : " hours") + " a week.");
     if (n) lines.push("", n);
@@ -516,6 +639,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
 
   function update() {
     growTask();
+    extra.hidden = !share.checked;
     var h = parseFloat(hours.value) || 0;
     var yearly = h * WEEKS, days = yearly / DAY;
     $("o-hours").textContent = fmt(h) + (h === 1 ? " hr/week" : " hrs/week");
