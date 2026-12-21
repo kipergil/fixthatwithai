@@ -109,11 +109,18 @@ p { margin: 0; }
   margin: 0 0.04em;
   box-decoration-break: clone; -webkit-box-decoration-break: clone;
 }
-.top a.contact-link {
-  font-weight: 600; font-size: 0.9375rem;
-  text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px;
-  text-decoration-color: var(--pen);
-}
+.site-nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 28px); flex-wrap: wrap; justify-content: flex-end; }
+.site-nav a { font-weight: 600; font-size: 0.9375rem; text-decoration: none; color: var(--ink); padding: 4px 0; border-bottom: 2px solid transparent; }
+.site-nav a:hover { border-bottom-color: var(--pen); }
+.site-nav a.contact-link { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--pen); border-bottom-color: transparent; }
+.menu-btn { display: none; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; align-items: center; justify-content: center; }
+.menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; }
+.menu-icon::before, .menu-icon::after { content: ""; position: absolute; left: 0; }
+.menu-icon::before { top: -6px; }
+.menu-icon::after { top: 6px; }
+.menu-btn[aria-expanded="true"] .menu-icon { background: transparent; }
+.menu-btn[aria-expanded="true"] .menu-icon::before { top: 0; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-icon::after { top: 0; transform: rotate(-45deg); }
 
 /* Hero */
 .hero {
@@ -282,6 +289,15 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
 @media (max-width: 900px) {
   .hero, .sec-grid { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 760px) {
+  .top { position: relative; }
+  .menu-btn { display: inline-flex; }
+  .site-nav { display: none; position: absolute; top: calc(100% + 8px); right: 0; left: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 18px; box-shadow: 0 18px 40px -24px rgba(19, 26, 34, 0.45); z-index: 10; }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
+  .site-nav a:last-child { border-bottom: 0; }
+  .site-nav a.contact-link { text-decoration: none; color: var(--pen); }
+}
 @media (max-width: 620px) {
   .case-grid { grid-template-columns: minmax(0, 1fr); }
   .ledger { columns: 1; }
@@ -295,7 +311,17 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
 
   <header class="top">
     <a class="brand" href="#top" aria-label="Fix that with AI">Fix <span class="mark">that</span> with AI</a>
-    <a class="contact-link" href="#ticket">Tell me your task</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#cases">Cases</a>
+      <a href="#how">How it works</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a class="contact-link" href="#ticket">Tell me your task</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -389,7 +415,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
       </form>
     </div>
 
-    <section>
+    <section id="services">
       <div class="sec-grid">
         <div class="sec-head">
           <span class="label">The kind of thing I mean</span>
@@ -488,7 +514,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
       </div>
     </section>
 
-    <section>
+    <section id="how">
       <div class="sec-grid">
         <div class="sec-head">
           <span class="label">How it works</span>
@@ -544,7 +570,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
       </div>
     </section>
 
-    <section>
+    <section id="about">
       <div class="sec-grid">
         <div class="sec-head">
           <span class="label">Who is asking</span>
@@ -558,7 +584,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
       </div>
     </section>
 
-    <section>
+    <section id="faq">
       <div class="sec-grid">
         <div class="sec-head">
           <span class="label">Questions</span>
@@ -664,10 +690,19 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
     try { navigator.clipboard.writeText(message()).then(done, fail); } catch (err) { fail(); }
   });
 
+  var menuBtn = document.querySelector(".menu-btn"), nav = $("site-nav");
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  menuBtn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+  nav.addEventListener("click", function (e) { if (e.target.tagName === "A") setMenu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+
   update();
   growTask();
 })();
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
