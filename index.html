@@ -404,6 +404,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
           </div>
 
           <div class="field">
+            <label class="switch" for="f-demo"><input type="checkbox" id="f-demo"> Send me your demo link</label>
             <label class="switch" for="f-share"><input type="checkbox" id="f-share"> Share my phone and website too</label>
           </div>
 
@@ -742,7 +743,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
   var WEEKS = 46, DAY = 7.5;
   var $ = function (id) { return document.getElementById(id); };
   var biz = $("f-biz"), task = $("f-task"), hours = $("f-hours"), name = $("f-name");
-  var share = $("f-share"), extra = $("share-extra"), phone = $("f-phone"), web = $("f-web");
+  var demo = $("f-demo"), share = $("f-share"), extra = $("share-extra"), phone = $("f-phone"), web = $("f-web");
 
   function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
 
@@ -755,6 +756,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 36px; color: var(--m
     if (share.checked && web.value.trim()) lines.push("Website: " + web.value.trim());
     lines.push(t ? "The task I'd love to automate: " + t : "I have a task I'd love to automate.");
     lines.push("It takes about " + fmt(h) + (h === 1 ? " hour" : " hours") + " a week.");
+    if (demo.checked) lines.push("Please send me your demo link.");
     if (n) lines.push("", n);
     return lines.join("\n");
   }
